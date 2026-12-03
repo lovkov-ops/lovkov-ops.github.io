@@ -401,10 +401,37 @@ color: var(--text-light);
     font-size: 0.95rem;
 }
 
+/* Contact Section */
+.contact {
+    padding: 6rem 2rem;
+     background-color: var(--bg-alt);
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.contact form input,
+.contact form textarea {
+    padding: 0.75rem 1rem;
+    background-color: var(--card-bg);;
+    border: 0;
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.contact form input:focus-visible,
+.contact form textarea:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
 /* About Section */
 .about {
     padding: 6rem 2rem;
-    background-color: var(--bg-alt);
 }
 
 .about-grid {
