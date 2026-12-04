@@ -179,15 +179,17 @@ a:not(.btn):hover {
 }
 
 .btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 8px;
     padding: 1rem;
     font-size: 1.1rem;
     font-weight: 600;
-    border: none;
-    border-radius: 8px;
+    text-decoration: none;
     cursor: pointer;
     transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-block;
 }
 
 .btn-primary {
