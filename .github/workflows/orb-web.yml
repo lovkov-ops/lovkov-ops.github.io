@@ -1,0 +1,49 @@
+# The ORB-338X web app (orb-338x/web): the files of ORB-338X-web.zip from the latest release of
+# lovkov-ops/ORB-338X, a public download. Runs every day and by hand (Actions > orb-web >
+# Run workflow); commits only when the files changed. The push publishes the site as before.
+name: orb-web
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: orb-web
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the web app of the latest release
+        run: |
+          set -euo pipefail
+          url=https://github.com/lovkov-ops/ORB-338X/releases/latest/download/ORB-338X-web.zip
+          if ! curl -fsSL -o "$RUNNER_TEMP/web.zip" "$url"; then
+            echo "the latest release has no ORB-338X-web.zip yet; nothing to do"
+            exit 0
+          fi
+          rm -rf orb-338x/web
+          mkdir -p orb-338x/web
+          unzip -q "$RUNNER_TEMP/web.zip" -d orb-338x/web
+          git add -A orb-338x/web
+          if git diff --cached --quiet; then
+            echo "the web app is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "orb-338x: the web app of the latest ORB-338X release"
+          git push
+      - name: Publish the site
+        # a push by this workflow's token may not start the Pages build by itself
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
