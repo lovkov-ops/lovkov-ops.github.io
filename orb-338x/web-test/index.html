@@ -34,16 +34,6 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('ORB-338X offline:', e));
   }
 </script>
-<script>
-  const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
-
-  document.documentElement.classList.toggle(
-    'standalone-mode',
-    isStandalone
-);
-</script>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1c1c; }
   /* a finger on the panel is the app's: no page scroll or zoom, no text selection or callout */
@@ -62,11 +52,12 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   /*html.ios-edge #orb { top: 24px; height: calc(100% - 24px); }*/
   /* Regular browser */
 
-  /* Home Screen app */
-  .standalone-mode .app-header {
-    background: red;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  @media (display-mode: standalone) {
+    canvas#orb {
+        margin-top: 48px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
   }
 </style>
 <script>
