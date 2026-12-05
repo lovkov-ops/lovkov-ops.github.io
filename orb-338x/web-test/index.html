@@ -6,9 +6,9 @@
 <title>ORB-338X (test)</title>
 
 <script type="module">
-import init, * as bindings from './ORB-338X-1b732bf8bc7de361.js';
+import init, * as bindings from './ORB-338X-24aaec305828f170.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-8bbe51fb349b567d_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-75606261a22ae0f0_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -59,7 +59,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-1b732bf8bc7de361.js" crossorigin="anonymous" integrity="sha384-8nYmKe8Bw9yK10ZfByf8hM13Uk8y0PYHl9L3YTk6aWmudwV1iktq0o1bciyQWPEH"><link rel="preload" href="./ORB-338X-8bbe51fb349b567d_bg.wasm" crossorigin="anonymous" integrity="sha384-wSKMHiTLvlqQNlU7SxASgcTYJDZ4wbwzq1bU8yWnPVWasI2fo1btisfNxZjxC/FE" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./ORB-338X-24aaec305828f170.js" crossorigin="anonymous" integrity="sha384-P9TIUhq5Z3F6OgGvpCjPr1rbsEOJ/gNZ0mUkMRQ05IiBc+abKUH5vvNc0YbTUXNo"><link rel="preload" href="./ORB-338X-75606261a22ae0f0_bg.wasm" crossorigin="anonymous" integrity="sha384-SygkVe1tKgDXQQAsEB4QoTkQ0qVvIx5WQJ2++h3lJ1Mvk6k4VHfvjHqEtngIBgte" as="fetch" type="application/wasm"></head>
 <body>
 <canvas id="orb"></canvas>
 <div id="note">Loading ORB-338X…</div>
