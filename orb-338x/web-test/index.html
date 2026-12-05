@@ -34,6 +34,16 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('ORB-338X offline:', e));
   }
 </script>
+<script>
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  document.documentElement.classList.toggle(
+    'standalone-mode',
+    isStandalone
+);
+</script>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1c1c; }
   /* a finger on the panel is the app's: no page scroll or zoom, no text selection or callout */
@@ -49,7 +59,15 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   }
   /* Safari on an iPhone or iPad blurs the page's top edge under its bar (iOS 26): an empty
      strip there, so the app's menu stays sharp */
-  html.ios-edge #orb { top: 24px; height: calc(100% - 24px); }
+  /*html.ios-edge #orb { top: 24px; height: calc(100% - 24px); }*/
+  /* Regular browser */
+
+  /* Home Screen app */
+  .standalone-mode .app-header {
+    background: red;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 </style>
 <script>
   (() => {
@@ -59,7 +77,9 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-919af2a9f730ba9a.js" crossorigin="anonymous" integrity="sha384-9cs0oPBxb8ZAikiCLrVBh0AVmFxL4OdZAv0hGfO7bslY5IfKqyqeMwYR81gemgBL"><link rel="preload" href="./ORB-338X-1d65a0e193e8555c_bg.wasm" crossorigin="anonymous" integrity="sha384-DgBj5oPZNHwSIWgOsOzOe+/eioq2oOlmma+bi/OkA3cb5qJ8TMQ7B8lP8gDgpSkc" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./ORB-338X-919af2a9f730ba9a.js" crossorigin="anonymous" integrity="sha384-9cs0oPBxb8ZAikiCLrVBh0AVmFxL4OdZAv0hGfO7bslY5IfKqyqeMwYR81gemgBL">
+<link rel="preload" href="./ORB-338X-1d65a0e193e8555c_bg.wasm" crossorigin="anonymous" integrity="sha384-DgBj5oPZNHwSIWgOsOzOe+/eioq2oOlmma+bi/OkA3cb5qJ8TMQ7B8lP8gDgpSkc" as="fetch" type="application/wasm">
+</head>
 <body>
 <canvas id="orb"></canvas>
 <div id="note">Loading ORB-338X…</div>
