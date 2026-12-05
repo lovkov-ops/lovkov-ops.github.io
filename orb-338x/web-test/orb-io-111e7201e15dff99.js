@@ -331,6 +331,10 @@
     // One format: an .rbsx (Save to Local Machine As) or an .rbs (Export as .rbs). It opens in
     // the folder of the file saved last in this visit, else where the browser remembers.
     canSaveAs: function () { return typeof window.showSaveFilePicker === 'function'; },
+    // the app opened from a home screen's or Dock's icon, not in a browser's tab
+    homeScreen: function () {
+      return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    },
     saveAs: async function (suggested, rbs) {
       const type = rbs
         ? { description: 'ReBirth song (.rbs)', accept: { 'application/octet-stream': ['.rbs'] } }
@@ -389,7 +393,7 @@
       // ("Save to Files") instead
       const ios = /iPad|iPhone|iPod/.test(navigator.userAgent)
         || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const home = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+      const home = window.orbFiles.homeScreen();
       if (ios && home && navigator.canShare) {
         const file = new File([bytes], name, { type: 'application/octet-stream' });
         if (navigator.canShare({ files: [file] })) {
