@@ -76,14 +76,51 @@
   // gesture, which file pickers and downloads need) and the touch moves (a finger's drag); the
   // touch starts and ends no longer reach it. Only the first finger counts.
   // `orbTouch.active`: whether the last press was a finger's (web.rs: a long press is the right
-  // button).
-  window.orbTouch = { active: false, isActive: () => window.orbTouch.active };
+  // button). `orbTouch.two`: two fingers are down, a scroll (web.rs drops the first finger's
+  // press): their moves are the mouse wheel's, at the point between them.
+  window.orbTouch = {
+    active: false,
+    two: false,
+    isActive: () => window.orbTouch.active,
+    isTwo: () => window.orbTouch.two,
+  };
   const canvas = () => document.getElementById('orb');
+  // the fingers' middle as they moved last, and where they came down: their scroll goes to what
+  // is there (the arranger is a thin strip they soon leave)
+  let between = null;
+  let anchor = null;
+  const middle = (t) => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+  window.addEventListener('touchmove', (e) => {
+    if (!window.orbTouch.two) return;
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+    if (e.touches.length < 2 || !between || !anchor) return;
+    const m = middle(e.touches);
+    const c = canvas();
+    if (c) {
+      const at = { clientX: anchor.x, clientY: anchor.y, bubbles: true };
+      document.dispatchEvent(new MouseEvent('mousemove', at));
+      c.dispatchEvent(new WheelEvent('wheel', {
+        ...at, deltaX: between.x - m.x, deltaY: between.y - m.y, deltaMode: 0, cancelable: true,
+      }));
+    }
+    between = m;
+  }, { capture: true, passive: false });
   for (const type of ['touchstart', 'touchend', 'touchcancel']) {
     window.addEventListener(type, (e) => {
       if (e.target !== canvas()) return;
       e.stopPropagation();
       if (e.cancelable) e.preventDefault();
+      if (type === 'touchstart' && e.touches.length >= 2) {
+        window.orbTouch.two = true;
+        between = middle(e.touches);
+        if (e.touches.length === 2) anchor = between;
+      } else if (type !== 'touchstart' && e.touches.length < 2) {
+        between = null;
+        // the two-finger mode ends with the last finger (after its release, which web.rs drops,
+        // and the frame with their last scroll)
+        if (e.touches.length === 0) setTimeout(() => { window.orbTouch.two = false; }, 100);
+      }
       // iOS opens its keyboard only in a touch's own event: the app's text field again
       const a = document.activeElement;
       if (type === 'touchend' && a && a !== canvas() && /^(INPUT|TEXTAREA)$/.test(a.tagName)) {

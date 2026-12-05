@@ -1207,6 +1207,10 @@ function __wbg_get_imports() {
             const ret = arg0.isSecureContext;
             return ret;
         },
+        __wbg_isTwo_6021b75b01238879: function() {
+            const ret = orbTouch.isTwo();
+            return ret;
+        },
         __wbg_is_4b278c0bd3caba97: function(arg0, arg1) {
             const ret = Object.is(arg0, arg1);
             return ret;

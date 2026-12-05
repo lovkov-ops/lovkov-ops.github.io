@@ -6,9 +6,9 @@
 <title>ORB-338X (test)</title>
 
 <script type="module">
-import init, * as bindings from './ORB-338X-88f366c546cb9cc0.js';
+import init, * as bindings from './ORB-338X-307165311a468e72.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-890f24f8cb4805ef_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-a6a4aee721409fa5_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -18,7 +18,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
 
-<script src="./orb-io-7bc44d90d3aa82ba.js" integrity="sha384-JJPxqDYPDmmT5ndnbONhKdt/f4QfrX1BxOHNUqfGeksgdT++b3R4aZaNHb8y3zT/"></script>
+<script src="./orb-io-e79aee1e41dd9f6f.js" integrity="sha384-aAh9jh0Aroa0zWVWNRWVHPzt/8oIHSyfcIOJ3QD9Cq4WnwXQqTATmoDH4C0SHMB9"></script>
 
 
 
@@ -57,8 +57,19 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   #rotate svg { width: 72px; height: 72px; animation: orb-turn 2.4s ease-in-out infinite; }
   @keyframes orb-turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
   @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+  /* Safari on an iPhone or iPad blurs the page's top edge under its bar (iOS 26): an empty
+     strip there, so the app's menu stays sharp */
+  html.ios-edge #orb { top: 24px; height: calc(100% - 24px); }
 </style>
-<link rel="modulepreload" href="./ORB-338X-88f366c546cb9cc0.js" crossorigin="anonymous" integrity="sha384-T7u0x2sdJQPwsltPd+BvuRC2s5oCde2ZNkM3LeV5LecTH5fcn7JnU91YldDpgmW1"><link rel="preload" href="./ORB-338X-890f24f8cb4805ef_bg.wasm" crossorigin="anonymous" integrity="sha384-uRosL/ab/EOYTae1/k77eqKHfsrPKTlUyQuVN+tklyT0TkocEt+y0SZXXkc0i0R4" as="fetch" type="application/wasm"></head>
+<script>
+  (() => {
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    if (ios && !app) document.documentElement.classList.add('ios-edge');
+  })();
+</script>
+<link rel="modulepreload" href="./ORB-338X-307165311a468e72.js" crossorigin="anonymous" integrity="sha384-jWK8V0yEpjGNgan4fq7yXRey1r4o01XM3t74ApyR2mnNelx6S/2kDEM7kbJIm/Ch"><link rel="preload" href="./ORB-338X-a6a4aee721409fa5_bg.wasm" crossorigin="anonymous" integrity="sha384-re1ona7y/iHHL5zach7SMvFpKxEgk7Wzn3jhigXFdx1f1Q9eA69AkOx8A9kDc/5B" as="fetch" type="application/wasm"></head>
 <body>
 <canvas id="orb"></canvas>
 <div id="note">Loading ORB-338X…</div>
