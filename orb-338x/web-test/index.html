@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ORB-338X (test)</title>
 
 <script type="module">
@@ -28,6 +28,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 <meta name="theme-color" content="#1c1c1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
   // offline use (sw.js); not on a page opened from a file
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -51,11 +52,17 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
      strip there, so the app's menu stays sharp */
   /*html.ios-edge #orb { top: 24px; height: calc(100% - 24px); }*/
   /* Regular browser */
-
-  @media (display-mode: standalone) {
-    canvas#orb {
-      margin-top: 24px;
-    }
+  #pwa-top-edge {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 11px;
+    z-index: 2147483647;
+    pointer-events: none;
+    background-color: #1D2127;
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 </style>
 <script>
@@ -70,7 +77,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 <link rel="preload" href="./ORB-338X-1d65a0e193e8555c_bg.wasm" crossorigin="anonymous" integrity="sha384-DgBj5oPZNHwSIWgOsOzOe+/eioq2oOlmma+bi/OkA3cb5qJ8TMQ7B8lP8gDgpSkc" as="fetch" type="application/wasm">
 </head>
 <body>
-<canvas id="orb"></canvas>
-<div id="note">Loading ORB-338X…</div>
+  <div id="pwa-top-edge" aria-hidden="true"></div>
+  <canvas id="orb"></canvas>
+  <div id="note">Loading ORB-338X…</div>
 </body>
 </html>
