@@ -8,7 +8,7 @@
 <script type="module">
 import init, * as bindings from './ORB-338X-5202a1264e875606.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-4a297dbbd7fb2867_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-c035d2bf5f6c3621_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -48,9 +48,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     color: #bbb; font: 15px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     text-align: center; padding: 2em; white-space: pre-wrap; pointer-events: none;
   }
-  /* Safari on an iPhone or iPad blurs the page's top edge under its bar (iOS 26): an empty
-     strip there, so the app's menu stays sharp */
-  /* Regular browser */
+  /* An iPhone or iPad blurs the page's top edge under its bar (iOS 26), in Safari and in the
+     home-screen app: this element on top of the panel keeps the app's menu sharp (by 3ranis) */
   #pwa-top-edge {
     position: fixed;
     top: 0;
@@ -72,10 +71,10 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-5202a1264e875606.js" crossorigin="anonymous" integrity="sha384-nOm+crzV9Q4KCdG4vw4UVBIfpbz0JiYZBxVeKHXg9dDCXEelbV8DGJpPDMFwkdZX"><link rel="preload" href="./ORB-338X-4a297dbbd7fb2867_bg.wasm" crossorigin="anonymous" integrity="sha384-MasrmdzBPW9QvLQYdrDlEIeOwJGtRa3WGhaVPsDnqt7OzJzAvbxuXxrmbbAa71x+" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./ORB-338X-5202a1264e875606.js" crossorigin="anonymous" integrity="sha384-nOm+crzV9Q4KCdG4vw4UVBIfpbz0JiYZBxVeKHXg9dDCXEelbV8DGJpPDMFwkdZX"><link rel="preload" href="./ORB-338X-c035d2bf5f6c3621_bg.wasm" crossorigin="anonymous" integrity="sha384-jdhJLito6bdxDo5hjkckl6rge4WAflHIy0Xzg/rF69JfNEFlclxNfX+cWsLT5Ff0" as="fetch" type="application/wasm"></head>
 <body>
-  <div id="pwa-top-edge" aria-hidden="true"></div>
-  <canvas id="orb"></canvas>
-  <div id="note">Loading ORB-338X…</div>
+<div id="pwa-top-edge" aria-hidden="true"></div>
+<canvas id="orb"></canvas>
+<div id="note">Loading ORB-338X…</div>
 </body>
 </html>
