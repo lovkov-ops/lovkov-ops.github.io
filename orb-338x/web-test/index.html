@@ -6,9 +6,9 @@
 <title>ORB-338X (test)</title>
 
 <script type="module">
-import init, * as bindings from './ORB-338X-919af2a9f730ba9a.js';
+import init, * as bindings from './ORB-338X-ce2c35e97e0331db.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-1d65a0e193e8555c_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-830725194a2d0396_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -18,7 +18,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
 
-<script src="./orb-io-4bbced69f1fc6d5e.js" integrity="sha384-DJwoH4pxsKnhZC44J/hLxjp+I4tSJB1l2SS8ABh21/g4shEEKsOiwWABA5nKgGj1"></script>
+<script src="./orb-io-e972d682866b736c.js" integrity="sha384-320VHlJliPYXAu7Mpspqxbe3/21XjvP9hBYYCyvXtxZ5wda4Ebxyozh2y3yx77mX"></script>
 
 
 
@@ -48,9 +48,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     color: #bbb; font: 15px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     text-align: center; padding: 2em; white-space: pre-wrap; pointer-events: none;
   }
-  /* Safari on an iPhone or iPad blurs the page's top edge under its bar (iOS 26): an empty
-     strip there, so the app's menu stays sharp */
-  /* Regular browser */
+  /* An iPhone or iPad blurs the page's top edge under its bar (iOS 26), in Safari and in the
+     home-screen app: this element on top of the panel keeps the app's menu sharp (by 3ranis) */
   #pwa-top-edge {
     position: fixed;
     top: 0;
@@ -72,12 +71,10 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-919af2a9f730ba9a.js" crossorigin="anonymous" integrity="sha384-9cs0oPBxb8ZAikiCLrVBh0AVmFxL4OdZAv0hGfO7bslY5IfKqyqeMwYR81gemgBL">
-<link rel="preload" href="./ORB-338X-1d65a0e193e8555c_bg.wasm" crossorigin="anonymous" integrity="sha384-DgBj5oPZNHwSIWgOsOzOe+/eioq2oOlmma+bi/OkA3cb5qJ8TMQ7B8lP8gDgpSkc" as="fetch" type="application/wasm">
-</head>
+<link rel="modulepreload" href="./ORB-338X-ce2c35e97e0331db.js" crossorigin="anonymous" integrity="sha384-0gsof65k96gXVu5ZV2MZImmOrPWABA5gGmHaBFGg42mbVdsJSucVdCwNIZS0Lc2Y"><link rel="preload" href="./ORB-338X-830725194a2d0396_bg.wasm" crossorigin="anonymous" integrity="sha384-DXF/M/tb/G7h3sP6wGUM9HJ3YEb2ydXmaOW10/nduuMcrue/eMRBg2jgfr3mIqYF" as="fetch" type="application/wasm"></head>
 <body>
-  <div id="pwa-top-edge" aria-hidden="true"></div>
-  <canvas id="orb"></canvas>
-  <div id="note">Loading ORB-338X…</div>
+<div id="pwa-top-edge" aria-hidden="true"></div>
+<canvas id="orb"></canvas>
+<div id="note">Loading ORB-338X…</div>
 </body>
 </html>
