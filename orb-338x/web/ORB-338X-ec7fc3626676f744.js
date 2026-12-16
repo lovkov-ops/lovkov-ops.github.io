@@ -1188,6 +1188,10 @@ function __wbg_get_imports() {
             const ret = orbTouch.isActive();
             return ret;
         },
+        __wbg_isCoarse_82a1701b188d6094: function() {
+            const ret = orbTouch.isCoarse();
+            return ret;
+        },
         __wbg_isComposing_600c9236938f8e5a: function(arg0) {
             const ret = arg0.isComposing;
             return ret;

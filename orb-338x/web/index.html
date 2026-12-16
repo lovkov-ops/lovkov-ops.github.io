@@ -6,9 +6,9 @@
 <title>ORB-338X</title>
 
 <script type="module">
-import init, * as bindings from './ORB-338X-5202a1264e875606.js';
+import init, * as bindings from './ORB-338X-ec7fc3626676f744.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-858800de4507b230_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-98c18e7c4d59f175_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -18,7 +18,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
 
-<script src="./orb-io-4bbced69f1fc6d5e.js" integrity="sha384-DJwoH4pxsKnhZC44J/hLxjp+I4tSJB1l2SS8ABh21/g4shEEKsOiwWABA5nKgGj1"></script>
+<script src="./orb-io-e972d682866b736c.js" integrity="sha384-320VHlJliPYXAu7Mpspqxbe3/21XjvP9hBYYCyvXtxZ5wda4Ebxyozh2y3yx77mX"></script>
 
 
 
@@ -58,7 +58,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     height: 11px;
     z-index: 2147483647;
     pointer-events: none;
-    background-color: #000000;
+    background-color: #1B1B1B;
     -webkit-background-clip: text;
     background-clip: text;
   }
@@ -71,7 +71,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-5202a1264e875606.js" crossorigin="anonymous" integrity="sha384-nOm+crzV9Q4KCdG4vw4UVBIfpbz0JiYZBxVeKHXg9dDCXEelbV8DGJpPDMFwkdZX"><link rel="preload" href="./ORB-338X-858800de4507b230_bg.wasm" crossorigin="anonymous" integrity="sha384-5wuuup0kCqT5vFZ83Le3H49lGR+cw4VqEvSIxQ0kgFrB7sxDIjGE0iaYtxkNX6m/" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./ORB-338X-ec7fc3626676f744.js" crossorigin="anonymous" integrity="sha384-F3nXjapwHW73kZ3tzcUtLoq5M81j+BejhWF4NR0IvCDPaFZAR7qY+6IgHlxvQgRV"><link rel="preload" href="./ORB-338X-98c18e7c4d59f175_bg.wasm" crossorigin="anonymous" integrity="sha384-LRkK6gR/g5x+FgecK1PSB/BkAe6QCeIcmb7YDiYDWon3BzjQ9gc2ggY7l77+4BnP" as="fetch" type="application/wasm"></head>
 <body>
 <div id="pwa-top-edge" aria-hidden="true"></div>
 <canvas id="orb"></canvas>
