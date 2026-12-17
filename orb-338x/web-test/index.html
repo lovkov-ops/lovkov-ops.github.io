@@ -8,7 +8,7 @@
 <script type="module">
 import init, * as bindings from './ORB-338X-ce2c35e97e0331db.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-3a3f442faec878cd_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-92f0775a0c9e1ba7_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -71,7 +71,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-ce2c35e97e0331db.js" crossorigin="anonymous" integrity="sha384-0gsof65k96gXVu5ZV2MZImmOrPWABA5gGmHaBFGg42mbVdsJSucVdCwNIZS0Lc2Y"><link rel="preload" href="./ORB-338X-3a3f442faec878cd_bg.wasm" crossorigin="anonymous" integrity="sha384-Ls1IXuWPJrkgOJh7bnPWXB28DRedXvsVx4wRYXELThiRoJcKQ/VXWnqTO8co7h+/" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./ORB-338X-ce2c35e97e0331db.js" crossorigin="anonymous" integrity="sha384-0gsof65k96gXVu5ZV2MZImmOrPWABA5gGmHaBFGg42mbVdsJSucVdCwNIZS0Lc2Y"><link rel="preload" href="./ORB-338X-92f0775a0c9e1ba7_bg.wasm" crossorigin="anonymous" integrity="sha384-sVyuzru2q2C++vGQ/7DFk2mtgbXXCJHDLp6vcURNoME109c8YGXw4fokVBb9Jj0T" as="fetch" type="application/wasm"></head>
 <body>
 <div id="pwa-top-edge" aria-hidden="true"></div>
 <canvas id="orb"></canvas>
