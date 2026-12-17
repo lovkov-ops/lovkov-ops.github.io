@@ -8,7 +8,7 @@
 <script type="module">
 import init, * as bindings from './ORB-338X-ec7fc3626676f744.js';
 
-const wasm = await init({ module_or_path: './ORB-338X-658cff68abb13fc8_bg.wasm' });
+const wasm = await init({ module_or_path: './ORB-338X-6215111f38c5452e_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -25,7 +25,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-256.png">
-<meta name="theme-color" content="#1c1c1c">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -71,7 +71,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     if (ios && !app) document.documentElement.classList.add('ios-edge');
   })();
 </script>
-<link rel="modulepreload" href="./ORB-338X-ec7fc3626676f744.js" crossorigin="anonymous" integrity="sha384-F3nXjapwHW73kZ3tzcUtLoq5M81j+BejhWF4NR0IvCDPaFZAR7qY+6IgHlxvQgRV"><link rel="preload" href="./ORB-338X-658cff68abb13fc8_bg.wasm" crossorigin="anonymous" integrity="sha384-fMjCJ4rPIzL/bmmmlpNf9urujXJ7kMM8bCAmAE9K9OBBJCwzorhyavS3H5+HYdbB" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./ORB-338X-ec7fc3626676f744.js" crossorigin="anonymous" integrity="sha384-F3nXjapwHW73kZ3tzcUtLoq5M81j+BejhWF4NR0IvCDPaFZAR7qY+6IgHlxvQgRV"><link rel="preload" href="./ORB-338X-6215111f38c5452e_bg.wasm" crossorigin="anonymous" integrity="sha384-OQFlcrmw8J15rSkF+5yPj3+I39j9a+axyDB6Mb4Y9I5PW8sqZO1TRN/clwuvrrw3" as="fetch" type="application/wasm"></head>
 <body>
 <div id="pwa-top-edge" aria-hidden="true"></div>
 <canvas id="orb"></canvas>
